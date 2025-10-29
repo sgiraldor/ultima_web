@@ -1,0 +1,193 @@
+/* ===== Mantiene el hero mejorado ===== */
+.home {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  padding: 56px 16px 40px;
+  overflow: hidden;
+}
+.spot {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.25;
+  animation: float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+.spot-1 {
+  top: -160px;
+  left: -120px;
+  background: #8b5cf6;
+  animation-delay: 0s;
+}
+.spot-2 {
+  top: -220px;
+  right: -140px;
+  background: #22c55e;
+  animation-delay: 2s;
+}
+.spot-3 {
+  bottom: -260px;
+  left: 30%;
+  background: #3b82f6;
+  animation-delay: 4s;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(18px) scale(1.03);
+  }
+}
+
+.hero-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background: rgba(15, 16, 22, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 22px;
+}
+.hero-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.hero-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: 0.2px;
+}
+.role-pill {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  color: #e8eef6;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+.sub {
+  margin: 0 0 14px;
+  color: #9fb0c3;
+}
+
+.cta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent;
+  color: #fff;
+}
+.btn.primary {
+  background: linear-gradient(90deg, #7c3aed, #8b5cf6);
+  border-color: rgba(139, 92, 246, 0.9);
+}
+.btn.ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e8eef6;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+@media (max-width: 960px) {
+  .cta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== NUEVO STRIP ORDENADO (alineado al ancho del hero) ===== */
+.sections {
+  padding: 22px 16px 8px;
+}
+.strip {
+  max-width: 780px; /* mismo ancho que el hero-card */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+/* Tile limpio y consistente */
+.tile {
+  display: block;
+  background: #0f1218;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px;
+  text-decoration: none;
+  color: #e8eef6;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+  transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease,
+    background 0.15s ease;
+}
+.tile:hover {
+  transform: translateY(-2px);
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.38);
+}
+
+.tile h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+}
+.tile p {
+  margin: 0 0 10px;
+  color: #9fb0c3;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+.tile .tile-link {
+  color: #cdd6ff;
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* Tip usa un acento suave, pero es el mismo componente (no desordena) */
+.tile.-tip {
+  background: linear-gradient(
+    180deg,
+    rgba(139, 92, 246, 0.1),
+    rgba(139, 92, 246, 0.05) 36%,
+    rgba(15, 18, 24, 0.95)
+  );
+  border-color: rgba(139, 92, 246, 0.35);
+}
+
+/* Responsivo: 2 col / 1 col */
+@media (max-width: 960px) {
+  .strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .strip {
+    grid-template-columns: 1fr;
+  }
+}

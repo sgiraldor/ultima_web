@@ -1,0 +1,86 @@
+<div class="container podcast-admin">
+  <div class="shell">
+    <div class="shell-head">
+      <h2>Nuevo podcast</h2>
+      <p class="sub">
+        Publica un episodio desde YouTube, Spotify o SoundCloud. Usa un enlace compartible o
+        embebible.
+      </p>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+      <!-- Título -->
+      <div class="field">
+        <label for="titulo">Título <span>*</span></label>
+        <input
+          id="titulo"
+          formControlName="titulo"
+          type="text"
+          placeholder="Ej: La neurociencia de las emociones"
+        />
+        <div class="hint-row">
+          <small class="counter">{{ form.get('titulo')?.value?.length || 0 }}/200</small>
+          <small
+            class="error"
+            *ngIf="form.get('titulo')?.touched && form.get('titulo')?.hasError('required')"
+            >El título es obligatorio.</small
+          >
+          <small
+            class="error"
+            *ngIf="form.get('titulo')?.touched && form.get('titulo')?.hasError('maxlength')"
+            >Máximo 200 caracteres.</small
+          >
+        </div>
+      </div>
+
+      <!-- Descripción -->
+      <div class="field">
+        <label for="descripcion">Descripción</label>
+        <textarea
+          id="descripcion"
+          formControlName="descripcion"
+          rows="6"
+          placeholder="De qué trata este episodio…"
+        ></textarea>
+        <div class="hint-row">
+          <small class="counter muted"
+            >{{ form.get('descripcion')?.value?.length || 0 }}/1000</small
+          >
+          <small
+            class="error"
+            *ngIf="
+              form.get('descripcion')?.touched && form.get('descripcion')?.hasError('maxlength')
+            "
+            >Máximo 1000 caracteres.</small
+          >
+        </div>
+      </div>
+
+      <!-- URL embebible -->
+      <div class="field">
+        <label for="embed_url">Embed URL <span>*</span></label>
+        <input id="embed_url" formControlName="embed_url" type="url" placeholder="https://…" />
+        <div class="hint-row">
+          <small class="muted">
+            Acepta enlaces compartibles de <strong>YouTube</strong> (watch/shorts/youtu.be),
+            <strong>Spotify</strong> (episode/show/track) o <strong>SoundCloud</strong>.
+          </small>
+          <small
+            class="error"
+            *ngIf="form.get('embed_url')?.touched && form.get('embed_url')?.hasError('required')"
+            >La URL es obligatoria.</small
+          >
+        </div>
+      </div>
+
+      <!-- Mensaje de error del servidor -->
+      <div class="server-error" *ngIf="serverError">{{ serverError }}</div>
+
+      <!-- Acciones -->
+      <div class="actions">
+        <button class="btn primary" type="submit">Publicar</button>
+        <a class="btn ghost" routerLink="/podcasts">Volver</a>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,114 @@
+<footer class="lm-footer" role="contentinfo">
+  <!-- Zona superior -->
+  <div class="container footer-top">
+    <!-- Marca -->
+    <div class="brand">
+      <a routerLink="/home" class="brand-link" aria-label="Ir a Home">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="brand-text"> La<br />Morada </span>
+      </a>
+
+      <p class="tagline">
+        E-books, podcasts y una agenda pensada para profesionales de la salud mental.
+      </p>
+
+      <div class="social" aria-label="Redes sociales">
+        <!-- Instagram (antes GitHub) -->
+        <a
+          href="https://www.instagram.com/la_morada4/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+        >
+          <!-- Instagram icon (monocromo, usa currentColor) -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path
+              d="M7 2h10a5 5 0 015 5v10a5 5 0 01-5 5H7a5 5 0 01-5-5V7a5 5 0 015-5zm10 2H7a3 3 0 00-3 3v10a3 3 0 003 3h10a3 3 0 003-3V7a3 3 0 00-3-3z"
+            />
+            <path
+              d="M12 7.5A4.5 4.5 0 1012 16.5 4.5 4.5 0 0012 7.5zm0 2.2a2.3 2.3 0 110 4.6 2.3 2.3 0 010-4.6z"
+            />
+            <circle cx="17.5" cy="6.5" r="1.2" />
+          </svg>
+        </a>
+
+        <!-- YouTube (enlace actualizado) -->
+        <a
+          href="https://www.youtube.com/@psimammoliti"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="YouTube"
+          title="YouTube"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path
+              d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31.3 31.3 0 0 0 0 12a31.3 31.3 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1c.4-1.9.5-3.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6v-7L16 12l-6.4 3.6Z"
+            />
+          </svg>
+        </a>
+
+        <!-- X/Twitter (opcional, lo dejo igual) -->
+        <a href="#" aria-label="X/Twitter" title="X">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.2 2H21l-6.3 7.2L22 22h-6.8l-4.8-6.3L4.9 22H2l6.8-7.7L2 2h6.9l4.4 5.8L18.2 2Zm-1.2 18h1.8L8.9 4H7L17 20Z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Enlaces -->
+    <div class="links">
+      <h4>Producto</h4>
+      <nav>
+        <a routerLink="/ebooks">E-books</a>
+        <a routerLink="/podcasts">Podcasts</a>
+        <a routerLink="/citas">Citas</a>
+        <a routerLink="/carrito">Carrito</a>
+      </nav>
+    </div>
+
+    <div class="links">
+      <h4>Recursos</h4>
+      <nav>
+        <a routerLink="/ayuda">Centro de ayuda</a>
+        <a routerLink="/blog">Blog</a>
+        <a routerLink="/sobre">Sobre nosotros</a>
+        <a routerLink="/contacto">Contacto</a>
+      </nav>
+    </div>
+
+    <div class="newsletter">
+      <h4>Mantente al día</h4>
+      <p>Noticias y lanzamientos (1–2 al mes). Sin spam.</p>
+      <form (submit)="subscribe($event)" class="newsletter-form">
+        <input
+          type="email"
+          name="email"
+          placeholder="tu@email.com"
+          autocomplete="email"
+          required
+          aria-label="Correo electrónico"
+        />
+        <button type="submit" class="btn">Suscribirme</button>
+      </form>
+      <p class="message" *ngIf="subscribed">¡Gracias! Te hemos añadido a la lista.</p>
+    </div>
+  </div>
+
+  <!-- Separador -->
+  <div class="divider"></div>
+
+  <!-- Barra inferior -->
+  <div class="container footer-bottom">
+    <span class="copy">© {{ year }} La Morada · Hecho con ❤ en Colombia</span>
+    <nav class="bottom-nav" aria-label="Atajos del sitio">
+      <a routerLink="/home">Home</a>
+      <a routerLink="/ebooks">E-books</a>
+      <a routerLink="/podcasts">Podcasts</a>
+      <a routerLink="/perfil">Mi perfil</a>
+    </nav>
+  </div>
+</footer>
